@@ -1,0 +1,281 @@
+Welcome to the VBA2 wiki!
+select 
+                --a.mes_ref_lec, -- Mês referência
+                a.dta_leit_lec dta_leit,
+                to_char(c.dta_situ_uee, 'DD/MM/YYYY') dta_situ_uc,
+                (case
+                when c.cod_situ_uee = 'CR' THEN 'CORTE' 
+                when c.cod_situ_uee = 'DS' THEN 'DESLIGADO' 
+                when c.cod_situ_uee = 'LG' THEN 'LIGADO'
+                end )situ_uc,                                             
+                a.cod_un_cons_lec uc, -- Código da UC
+                b.num_coory_xxx as lat_uc, --  Latitude da UC Validada -- 3 MESES URBANO 
+                b.num_coorx_xxx as long_uc, -- Longitude da UC Validada -- 9 MESES RURAL
+                d.cod_tipo_logr_tlg ||' '|| d.nom_logr_tlg ||', N '|| c.num_imvl_uee as logr, 
+                e.des_bair_bai bairro,
+                a.cod_livr_lec cod_livr, -- Código do Livro
+                --a.vlr_leit_lec, 
+                (case
+                when a.cod_mens_leit_lec = '#01' then 'CADASTRO FAT POR EMAIL'
+                when a.cod_mens_leit_lec = '#03' then 'I.P. ACESA'
+                when a.cod_mens_leit_lec = '#21' then 'FALHA DISPLAY - DSO'
+                when a.cod_mens_leit_lec = '#CD' then 'CADASTRO DOC CLIENTE'
+                when a.cod_mens_leit_lec = '#DB' then 'CLIENTE AVISADO DO DEBITO'
+                when a.cod_mens_leit_lec = '#NI' then 'NOTIFICAÇÃO DE IMPEDIMENT'
+                when a.cod_mens_leit_lec = '000' then 'LEITURA NORMAL'
+                when a.cod_mens_leit_lec = '001' then 'AVARIA OU DEFEITO NO MEDI'
+                when a.cod_mens_leit_lec = '002' then 'IMPEDIMENTO DE LEITURA RE'
+                when a.cod_mens_leit_lec = '004' then 'TROCA DE MEDIDOR SEM INTE'
+                when a.cod_mens_leit_lec = '009' then 'UC DESLIGADA EM CAMPO'
+                when a.cod_mens_leit_lec = '011' then 'LEITURA ACIMA DO ESPERADO'
+                when a.cod_mens_leit_lec = '012' then 'LEITURA ABAIXO DO ESPERAD'
+                when a.cod_mens_leit_lec = '013' then 'VIRADA DE MEDIDOR'
+                when a.cod_mens_leit_lec = '015' then 'IMOVEL DESOCUPADO'
+                when a.cod_mens_leit_lec = '021' then 'CLASSIFICACAO INDEVIDA DO'
+                when a.cod_mens_leit_lec = '023' then 'MEDIDOR EM LOCAL IMPROPRI'
+                when a.cod_mens_leit_lec = '027' then 'CODIGO DE LEITURA FORA DO'
+                when a.cod_mens_leit_lec = '029' then 'VESTIGIOS DE FURTO DE ENE'
+                when a.cod_mens_leit_lec = '030' then 'INSETOS NO MEDIDOR'
+                when a.cod_mens_leit_lec = '031' then 'PADRAO EM MAU ESTADO'
+                when a.cod_mens_leit_lec = '033' then 'PONTEIRO DESLOCADO'
+                when a.cod_mens_leit_lec = '037' then 'MEDIDOR FORA DE PRUMO'
+                when a.cod_mens_leit_lec = '039' then 'MEDIDOR COM SUSPEITA DE A'
+                when a.cod_mens_leit_lec = '041' then 'CAES SOLTOS'
+                when a.cod_mens_leit_lec = '042' then 'CHAVE NO VIZINHO'
+                when a.cod_mens_leit_lec = '043' then 'CONSUMIDOR VERANISTA'
+                when a.cod_mens_leit_lec = '044' then 'UC NAO LOCALIZADA'
+                when a.cod_mens_leit_lec = '050' then 'ARVORE TOCANDO NA REDE'
+                when a.cod_mens_leit_lec = '053' then 'AUTO-LEITURA PELO CLIENTE'
+                when a.cod_mens_leit_lec = '055' then 'FATURADO MEDIA (CHUVA )'
+                when a.cod_mens_leit_lec = '064' then 'DISPLAY APAGADO'
+                when a.cod_mens_leit_lec = '081' then 'INATIVO LIGADO'
+                when a.cod_mens_leit_lec = '082' then 'INATIVO DESLIGADO'
+                when a.cod_mens_leit_lec = '090' then 'SEM ACESSO NA COMUNIDADE'
+                when a.cod_mens_leit_lec = '095' then 'NECESSARIO INCLINADOR MED'
+                when a.cod_mens_leit_lec = '096' then 'ACESSO SOMENTE VEIC 4X4'
+                when a.cod_mens_leit_lec = '097' then 'SEM ACESSO VEIC 4X4'
+                when a.cod_mens_leit_lec = '171' then 'INVERSAO DE FASES'
+                when a.cod_mens_leit_lec = '526' then 'IGUALA LEIT SEM APROV ESP'
+                when a.cod_mens_leit_lec = '5AI' then 'LEIT  APOS IMPED - MINIMO'
+                when a.cod_mens_leit_lec = '5AL' then 'AUTO LEITURA COLETOR'
+                when a.cod_mens_leit_lec = '5AM' then 'LEIT APOS IMPED - MEDIA'
+                when a.cod_mens_leit_lec = '5AP' then 'SEM OCORR DE CRITICA'
+                when a.cod_mens_leit_lec = '5BI' then '1A LEITURA APOS MINIMO'
+                when a.cod_mens_leit_lec = '5BM' then '1A LEITURA APOS MEDIA'
+                when a.cod_mens_leit_lec = '5C1' then '<> PULSO COM CONVERSAO'
+                when a.cod_mens_leit_lec = '5C2' then '<> PULSO SEM CONVERSAO'
+                when a.cod_mens_leit_lec = '5CA' then 'COMPEN CONS - LEIT ADIANT'
+                when a.cod_mens_leit_lec = '5CC' then 'COMPEN CONS - APOS IMPED'
+                when a.cod_mens_leit_lec = '5CI' then 'CONS ABAIXO - ENCR. CONR'
+                when a.cod_mens_leit_lec = '5CL' then 'LEITURA ADIANT. LMI'
+                when a.cod_mens_leit_lec = '5CM' then 'CONS ACIMA - ENCR. CONR'
+                when a.cod_mens_leit_lec = '5CN' then 'LEIT NEG - ENCR. CONR'
+                when a.cod_mens_leit_lec = '5FI' then 'FILTRO SEM PREFERENCIA'
+                when a.cod_mens_leit_lec = '5G1' then 'GERACAO SEM CONSUMO'
+                when a.cod_mens_leit_lec = '5G2' then 'CONSUMO SEM GERACAO'
+                when a.cod_mens_leit_lec = '5G3' then 'UC BEN SEM FAT GERADORA'
+                when a.cod_mens_leit_lec = '5GB' then 'CONS ABAIXO - ENCR. GER'
+                when a.cod_mens_leit_lec = '5GM' then 'CONS ACIMA - UC GER'
+                when a.cod_mens_leit_lec = '5LC' then 'LEIT ATU < LEIT CORTE'
+                when a.cod_mens_leit_lec = '5LE' then 'LEIT EMP FORA FAIXA'
+                when a.cod_mens_leit_lec = '5LS' then 'LEIT SS VALIDA'
+                when a.cod_mens_leit_lec = '5MD' then 'UC MDM SEM LEITURA'
+                when a.cod_mens_leit_lec = '5MN' then 'FATURADO MINIMO COM ANL'
+                when a.cod_mens_leit_lec = '5N9' then 'LEIT.NEG. - MES OBRIG'
+                when a.cod_mens_leit_lec = '5PM' then 'LEITURA APOS MENSAGEM'
+                when a.cod_mens_leit_lec = '5R9' then 'RELEIT. NEG., MES OBRIG'
+                when a.cod_mens_leit_lec = '5RG' then 'INS/RET COM UC ESPELHO'
+                when a.cod_mens_leit_lec = '5RY' then 'INS/RET MES ANTERIOR'
+                when a.cod_mens_leit_lec = '5TB' then 'CONS ABAIXO - ENCR. CONR'
+                when a.cod_mens_leit_lec = '5UC' then 'UTIL. LEIT CORTE'
+                when a.cod_mens_leit_lec = '5US' then 'LEIT COL SS/OS'
+                when a.cod_mens_leit_lec = '5Y1' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_lec = '5Y2' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_lec = '5Y3' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_lec = '5Y4' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_lec = '5Y5' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_lec = '5Y6' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_lec = '5Y7' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_lec = '5Y8' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_lec = '5YN' then 'CONS. NEG. PÓS LEITURA'
+                when a.cod_mens_leit_lec = '5YP' then 'NEGATIVA - PLURI'
+                when a.cod_mens_leit_lec = '813' then 'PARA-RAIO(S) DANIFICADO(S'
+                when a.cod_mens_leit_lec = '814' then 'POSTE PODRE OU AVARIADO'
+                when a.cod_mens_leit_lec = '941' then 'DESCADASTRA MSG CAO SOLTO'
+                when a.cod_mens_leit_lec = '999' then 'DEVOL LIVRO INCOMPLETO'
+                when a.cod_mens_leit_lec = 'ABR' then 'PESQUISA ABRADEE'
+                when a.cod_mens_leit_lec = 'DOC' then 'UC SEM DOC CADASTRO'
+                when a.cod_mens_leit_lec = 'DSC' then 'DESCAD EMAIL A PEDIDO UC'
+                when a.cod_mens_leit_lec = 'DSO' then 'IMPED LEIT -TROCA DSO'
+                when a.cod_mens_leit_lec = 'EMA' then 'ALERTA UC COM EMAIL'
+                when a.cod_mens_leit_lec = 'FNN' then 'CADASTRO FATURA EMAIL'
+                when a.cod_mens_leit_lec = 'INT' then 'DESLIGAMENTO DISJUNTOR'
+                when a.cod_mens_leit_lec = 'LGA' then 'LIG ANT.- NAO ESTA NO PDA'
+                when a.cod_mens_leit_lec = 'LNV' then 'LIG NOVA NAO ESTA NO PDA'
+                when a.cod_mens_leit_lec = 'MDM' then 'LEITURA NORMAL'
+                when a.cod_mens_leit_lec = 'MED' then 'ANL - MED INCOMPLETO'
+                when a.cod_mens_leit_lec = 'MPB' then 'ERRO BANDEIRA TARIF.'
+                when a.cod_mens_leit_lec = 'MPM' then 'SEM FLE APOS MED'
+                when a.cod_mens_leit_lec = 'PNG' then 'VERIF  CONEXAO PINGAD'
+                when a.cod_mens_leit_lec = 'PRA' then 'PRACA PUBLICA'
+                when a.cod_mens_leit_lec = 'RUN' then 'NAO POSSUI ATIVIDADE RURA'
+                when a.cod_mens_leit_lec = 'RUS' then 'POSSUI ATIVIDADE RURAL'
+                when a.cod_mens_leit_lec = 'SEG' then 'COMUNIDADE SEGURA'
+                when a.cod_mens_leit_lec = 'SEM' then 'SEM INT E SEM AVISO DEBIT'
+                when a.cod_mens_leit_lec = 'TRC' then 'SOL.TROCA MED GANS'
+                else ''
+                end) cod_leit,
+                (case
+                when a.cod_mens_leit_aux_lec = '#01' then 'CADASTRO FAT POR EMAIL'
+                when a.cod_mens_leit_aux_lec = '#03' then 'I.P. ACESA'
+                when a.cod_mens_leit_aux_lec = '#21' then 'FALHA DISPLAY - DSO'
+                when a.cod_mens_leit_aux_lec = '#CD' then 'CADASTRO DOC CLIENTE'
+                when a.cod_mens_leit_aux_lec = '#DB' then 'CLIENTE AVISADO DO DEBITO'
+                when a.cod_mens_leit_aux_lec = '#NI' then 'NOTIFICAÇÃO DE IMPEDIMENT'
+                when a.cod_mens_leit_aux_lec = '000' then 'LEITURA NORMAL'
+                when a.cod_mens_leit_aux_lec = '001' then 'AVARIA OU DEFEITO NO MEDI'
+                when a.cod_mens_leit_aux_lec = '002' then 'IMPEDIMENTO DE LEITURA RE'
+                when a.cod_mens_leit_aux_lec = '004' then 'TROCA DE MEDIDOR SEM INTE'
+                when a.cod_mens_leit_aux_lec = '009' then 'UC DESLIGADA EM CAMPO'
+                when a.cod_mens_leit_aux_lec = '011' then 'LEITURA ACIMA DO ESPERADO'
+                when a.cod_mens_leit_aux_lec = '012' then 'LEITURA ABAIXO DO ESPERAD'
+                when a.cod_mens_leit_aux_lec = '013' then 'VIRADA DE MEDIDOR'
+                when a.cod_mens_leit_aux_lec = '015' then 'IMOVEL DESOCUPADO'
+                when a.cod_mens_leit_aux_lec = '021' then 'CLASSIFICACAO INDEVIDA DO'
+                when a.cod_mens_leit_aux_lec = '023' then 'MEDIDOR EM LOCAL IMPROPRI'
+                when a.cod_mens_leit_aux_lec = '027' then 'CODIGO DE LEITURA FORA DO'
+                when a.cod_mens_leit_aux_lec = '029' then 'VESTIGIOS DE FURTO DE ENE'
+                when a.cod_mens_leit_aux_lec = '030' then 'INSETOS NO MEDIDOR'
+                when a.cod_mens_leit_aux_lec = '031' then 'PADRAO EM MAU ESTADO'
+                when a.cod_mens_leit_aux_lec = '033' then 'PONTEIRO DESLOCADO'
+                when a.cod_mens_leit_aux_lec = '037' then 'MEDIDOR FORA DE PRUMO'
+                when a.cod_mens_leit_aux_lec = '039' then 'MEDIDOR COM SUSPEITA DE A'
+                when a.cod_mens_leit_aux_lec = '041' then 'CAES SOLTOS'
+                when a.cod_mens_leit_aux_lec = '042' then 'CHAVE NO VIZINHO'
+                when a.cod_mens_leit_aux_lec = '043' then 'CONSUMIDOR VERANISTA'
+                when a.cod_mens_leit_aux_lec = '044' then 'UC NAO LOCALIZADA'
+                when a.cod_mens_leit_aux_lec = '050' then 'ARVORE TOCANDO NA REDE'
+                when a.cod_mens_leit_aux_lec = '053' then 'AUTO-LEITURA PELO CLIENTE'
+                when a.cod_mens_leit_aux_lec = '055' then 'FATURADO MEDIA (CHUVA )'
+                when a.cod_mens_leit_aux_lec = '064' then 'DISPLAY APAGADO'
+                when a.cod_mens_leit_aux_lec = '081' then 'INATIVO LIGADO'
+                when a.cod_mens_leit_aux_lec = '082' then 'INATIVO DESLIGADO'
+                when a.cod_mens_leit_aux_lec = '090' then 'SEM ACESSO NA COMUNIDADE'
+                when a.cod_mens_leit_aux_lec = '095' then 'NECESSARIO INCLINADOR MED'
+                when a.cod_mens_leit_aux_lec = '096' then 'ACESSO SOMENTE VEIC 4X4'
+                when a.cod_mens_leit_aux_lec = '097' then 'SEM ACESSO VEIC 4X4'
+                when a.cod_mens_leit_aux_lec = '171' then 'INVERSAO DE FASES'
+                when a.cod_mens_leit_aux_lec = '526' then 'IGUALA LEIT SEM APROV ESP'
+                when a.cod_mens_leit_aux_lec = '5AI' then 'LEIT  APOS IMPED - MINIMO'
+                when a.cod_mens_leit_aux_lec = '5AL' then 'AUTO LEITURA COLETOR'
+                when a.cod_mens_leit_aux_lec = '5AM' then 'LEIT APOS IMPED - MEDIA'
+                when a.cod_mens_leit_aux_lec = '5AP' then 'SEM OCORR DE CRITICA'
+                when a.cod_mens_leit_aux_lec = '5BI' then '1A LEITURA APOS MINIMO'
+                when a.cod_mens_leit_aux_lec = '5BM' then '1A LEITURA APOS MEDIA'
+                when a.cod_mens_leit_aux_lec = '5C1' then '<> PULSO COM CONVERSAO'
+                when a.cod_mens_leit_aux_lec = '5C2' then '<> PULSO SEM CONVERSAO'
+                when a.cod_mens_leit_aux_lec = '5CA' then 'COMPEN CONS - LEIT ADIANT'
+                when a.cod_mens_leit_aux_lec = '5CC' then 'COMPEN CONS - APOS IMPED'
+                when a.cod_mens_leit_aux_lec = '5CI' then 'CONS ABAIXO - ENCR. CONR'
+                when a.cod_mens_leit_aux_lec = '5CL' then 'LEITURA ADIANT. LMI'
+                when a.cod_mens_leit_aux_lec = '5CM' then 'CONS ACIMA - ENCR. CONR'
+                when a.cod_mens_leit_aux_lec = '5CN' then 'LEIT NEG - ENCR. CONR'
+                when a.cod_mens_leit_aux_lec = '5FI' then 'FILTRO SEM PREFERENCIA'
+                when a.cod_mens_leit_aux_lec = '5G1' then 'GERACAO SEM CONSUMO'
+                when a.cod_mens_leit_aux_lec = '5G2' then 'CONSUMO SEM GERACAO'
+                when a.cod_mens_leit_aux_lec = '5G3' then 'UC BEN SEM FAT GERADORA'
+                when a.cod_mens_leit_aux_lec = '5GB' then 'CONS ABAIXO - ENCR. GER'
+                when a.cod_mens_leit_aux_lec = '5GM' then 'CONS ACIMA - UC GER'
+                when a.cod_mens_leit_aux_lec = '5LC' then 'LEIT ATU < LEIT CORTE'
+                when a.cod_mens_leit_aux_lec = '5LE' then 'LEIT EMP FORA FAIXA'
+                when a.cod_mens_leit_aux_lec = '5LS' then 'LEIT SS VALIDA'
+                when a.cod_mens_leit_aux_lec = '5MD' then 'UC MDM SEM LEITURA'
+                when a.cod_mens_leit_aux_lec = '5MN' then 'FATURADO MINIMO COM ANL'
+                when a.cod_mens_leit_aux_lec = '5N9' then 'LEIT.NEG. - MES OBRIG'
+                when a.cod_mens_leit_aux_lec = '5PM' then 'LEITURA APOS MENSAGEM'
+                when a.cod_mens_leit_aux_lec = '5R9' then 'RELEIT. NEG., MES OBRIG'
+                when a.cod_mens_leit_aux_lec = '5RG' then 'INS/RET COM UC ESPELHO'
+                when a.cod_mens_leit_aux_lec = '5RY' then 'INS/RET MES ANTERIOR'
+                when a.cod_mens_leit_aux_lec = '5TB' then 'CONS ABAIXO - ENCR. CONR'
+                when a.cod_mens_leit_aux_lec = '5UC' then 'UTIL. LEIT CORTE'
+                when a.cod_mens_leit_aux_lec = '5US' then 'LEIT COL SS/OS'
+                when a.cod_mens_leit_aux_lec = '5Y1' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_aux_lec = '5Y2' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_aux_lec = '5Y3' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_aux_lec = '5Y4' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_aux_lec = '5Y5' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_aux_lec = '5Y6' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_aux_lec = '5Y7' then 'LEITURA APÓS MÍNIMO'
+                when a.cod_mens_leit_aux_lec = '5Y8' then 'LEITURA APÓS MÉDIA'
+                when a.cod_mens_leit_aux_lec = '5YN' then 'CONS. NEG. PÓS LEITURA'
+                when a.cod_mens_leit_aux_lec = '5YP' then 'NEGATIVA - PLURI'
+                when a.cod_mens_leit_aux_lec = '813' then 'PARA-RAIO(S) DANIFICADO(S'
+                when a.cod_mens_leit_aux_lec = '814' then 'POSTE PODRE OU AVARIADO'
+                when a.cod_mens_leit_aux_lec = '941' then 'DESCADASTRA MSG CAO SOLTO'
+                when a.cod_mens_leit_aux_lec = '999' then 'DEVOL LIVRO INCOMPLETO'
+                when a.cod_mens_leit_aux_lec = 'ABR' then 'PESQUISA ABRADEE'
+                when a.cod_mens_leit_aux_lec = 'DOC' then 'UC SEM DOC CADASTRO'
+                when a.cod_mens_leit_aux_lec = 'DSC' then 'DESCAD EMAIL A PEDIDO UC'
+                when a.cod_mens_leit_aux_lec = 'DSO' then 'IMPED LEIT -TROCA DSO'
+                when a.cod_mens_leit_aux_lec = 'EMA' then 'ALERTA UC COM EMAIL'
+                when a.cod_mens_leit_aux_lec = 'FNN' then 'CADASTRO FATURA EMAIL'
+                when a.cod_mens_leit_aux_lec = 'INT' then 'DESLIGAMENTO DISJUNTOR'
+                when a.cod_mens_leit_aux_lec = 'LGA' then 'LIG ANT.- NAO ESTA NO PDA'
+                when a.cod_mens_leit_aux_lec = 'LNV' then 'LIG NOVA NAO ESTA NO PDA'
+                when a.cod_mens_leit_aux_lec = 'MDM' then 'LEITURA NORMAL'
+                when a.cod_mens_leit_aux_lec = 'MED' then 'ANL - MED INCOMPLETO'
+                when a.cod_mens_leit_aux_lec = 'MPB' then 'ERRO BANDEIRA TARIF.'
+                when a.cod_mens_leit_aux_lec = 'MPM' then 'SEM FLE APOS MED'
+                when a.cod_mens_leit_aux_lec = 'PNG' then 'VERIF  CONEXAO PINGAD'
+                when a.cod_mens_leit_aux_lec = 'PRA' then 'PRACA PUBLICA'
+                when a.cod_mens_leit_aux_lec = 'RUN' then 'NAO POSSUI ATIVIDADE RURA'
+                when a.cod_mens_leit_aux_lec = 'RUS' then 'POSSUI ATIVIDADE RURAL'
+                when a.cod_mens_leit_aux_lec = 'SEG' then 'COMUNIDADE SEGURA'
+                when a.cod_mens_leit_aux_lec = 'SEM' then 'SEM INT E SEM AVISO DEBIT'
+                when a.cod_mens_leit_aux_lec = 'TRC' then 'SOL.TROCA MED GANS'
+                else ''
+                end) obs_leit,
+                a.num_coor_lati_lec as lat_les, -- Latitude do pda LES - se nulo, GPS desligado.
+                a.num_coor_long_lec as long_les, -- Longitude do pda LES
+                c.cod_loc_uee cod_loc,
+                (case
+                when (a.num_coor_lati_lec) <> (b.num_coory_xxx) or (a.num_coor_long_lec) <> (b.num_coorx_xxx)
+                then ( ( (acos(sin( (a.num_coor_lati_lec*3.14159265358979323846/180) ) * sin((b.num_coory_xxx*3.14159265358979323846/180) ) 
+                + cos( (a.num_coor_lati_lec*3.14159265358979323846/180) ) * cos( (b.num_coory_xxx*3.14159265358979323846/180) ) 
+                * cos( ( (a.num_coor_long_lec - b.num_coorx_xxx) * 3.14159265358979323846/180) ) ) ) * 180/3.14159265358979323846) * 60 * 1.1515 * 1.609344)*1000
+                -- https://pt.martech.zone/calculate-great-circle-distance/ site para cálculo da distância em km, transformado em a partir das nossas informações
+                -- Conferir 
+                end) dist_m,
+                /*(case
+                when 'dist_m' >= '0' and 'dist_m' <= '30'  then '1'
+                when 'dist_m' > '30' and 'dist_m' <= '100' then '2'
+                when 'dist_m' > '100'                      then '3'
+                end) classe,
+                (case
+                when 'dist_m' between '0' and '30' then '1'
+                when 'dist_m' >= '31'              then '2'
+                end) def*/
+                (case 
+                when c.cod_tipo_loc_uee = 'UB' then 'URBANO'
+                when c.cod_tipo_loc_uee = 'RR' then 'RURAL'
+                end) tipo
+from 
+                rededes.mov_leitura_coletor a     
+                                         left join REDEDES.CAD_COORDENADA_UC_EE b 
+                                               on a.cod_un_cons_lec = b.cod_un_cons_xxx
+                                         left join cad_uc_ee c 
+                                               on a.cod_un_cons_lec = c.cod_un_cons_uee
+                                         left join rededes.tab_logradouro d 
+                                               on d.cod_logr_tlg = c.cod_logr_uee and d.num_tre_tlg = c.num_tre_logr_uee
+                                         left join rededes.tab_bairro e 
+                                               on e.cod_bair_bai = d.cod_bair_tlg
+                                        
+where          
+               
+                 b.num_coorx_xxx is not null -- valores nulos de latitude da uc validada
+                and b.num_coory_xxx is not null -- valores nulos de longitude da uc validada
+                and a.num_coor_lati_lec is not null -- valores nulos de latitude da pos. les
+                and a.num_coor_long_lec is not null -- valores nulos de latitude da pos. les
+                and c.cod_loc_uee in ('0200','0201','0207','0210','0212')
+                and a.dta_leit_lec >= sysdate -4
+
